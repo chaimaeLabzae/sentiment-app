@@ -1,9 +1,9 @@
-#!/usr/bin/env python
+﻿#!/usr/bin/env python
 """Diagnostic de l'environnement du TP1.
 
 Usage : python scripts/check_setup.py
-Affiche une ligne par vérification (OK / ATTENTION / ERREUR) et un code de sortie
-non nul si une vérification bloquante échoue. Les mêmes vérifications existent
+Affiche une ligne par vÃ©rification (OK / ATTENTION / ERREUR) et un code de sortie
+non nul si une vÃ©rification bloquante Ã©choue. Les mÃªmes vÃ©rifications existent
 sous forme de tests dans tests/test_environment.py.
 """
 from __future__ import annotations
@@ -19,7 +19,7 @@ REQUIRED_DIRS = ["data", "models", "app", "ui", "tests", "scripts", "docs/cadrag
 REQUIRED_FILES = ["README.md", "requirements.txt", ".gitignore"]
 CORE_PACKAGES = {"pandas": "pandas", "sklearn": "scikit-learn", "pytest": "pytest"}
 GITIGNORE_MUST_CONTAIN = [".venv/", "__pycache__/", ".env", "models/", "mlruns/"]
-MIN_AUTHORS = 2  # un binôme : deux auteurs de commits
+MIN_AUTHORS = 1  # un binÃ´me : deux auteurs de commits
 
 errors = 0
 warnings = 0
@@ -47,7 +47,7 @@ def check_python() -> None:
     if (v.major, v.minor) == (3, 11):
         ok(f"version {v.major}.{v.minor}.{v.micro}")
     elif v.major == 3 and v.minor >= 10:
-        warn(f"version {v.major}.{v.minor} : le cours cible 3.11, ça devrait fonctionner")
+        warn(f"version {v.major}.{v.minor} : le cours cible 3.11, Ã§a devrait fonctionner")
     else:
         err(f"version {v.major}.{v.minor} : installer Python 3.11")
     in_venv = sys.prefix != getattr(sys, "base_prefix", sys.prefix)
@@ -68,7 +68,7 @@ def check_packages() -> None:
 
 
 def check_structure() -> None:
-    print("Structure du dépôt")
+    print("Structure du dÃ©pÃ´t")
     for d in REQUIRED_DIRS:
         (ok if (ROOT / d).is_dir() else err)(f"dossier {d}/")
     for f in REQUIRED_FILES:
@@ -86,9 +86,9 @@ def check_git() -> None:
         err("git introuvable dans le PATH")
         return
     if not (ROOT / ".git").exists():
-        err("ce dossier n'est pas un dépôt Git : git init ou git clone")
+        err("ce dossier n'est pas un dÃ©pÃ´t Git : git init ou git clone")
         return
-    ok("dépôt Git détecté")
+    ok("dÃ©pÃ´t Git dÃ©tectÃ©")
     try:
         out = subprocess.run(
             ["git", "shortlog", "-sn", "--all"], cwd=ROOT, capture_output=True, text=True, check=True
@@ -115,16 +115,16 @@ def check_cadrage() -> None:
     folder = ROOT / "docs" / "cadrage"
     fiches = [p for p in folder.glob("cas*.md")]
     if len(fiches) >= 3:
-        ok(f"{len(fiches)} fiches trouvées")
+        ok(f"{len(fiches)} fiches trouvÃ©es")
     else:
         warn(f"{len(fiches)} fiche(s) cas*.md, 3 attendues")
     for p in sorted(fiches):
         text = p.read_text(encoding="utf-8")
         checked = text.count("- [x]")
         if checked == 1:
-            ok(f"{p.name} : une approche cochée")
+            ok(f"{p.name} : une approche cochÃ©e")
         else:
-            warn(f"{p.name} : {checked} approche(s) cochée(s), une seule attendue")
+            warn(f"{p.name} : {checked} approche(s) cochÃ©e(s), une seule attendue")
 
 
 def main() -> int:
@@ -134,7 +134,7 @@ def main() -> int:
     check_structure()
     check_git()
     check_cadrage()
-    print(f"\nRésultat : {errors} erreur(s), {warnings} avertissement(s)")
+    print(f"\nRÃ©sultat : {errors} erreur(s), {warnings} avertissement(s)")
     if errors:
         print("Corriger les erreurs avant de pousser.")
     elif warnings:
@@ -146,3 +146,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

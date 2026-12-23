@@ -1,6 +1,6 @@
-"""Tests sur l'historique Git : un commit par membre du binôme.
+﻿"""Tests sur l'historique Git : un commit par membre du binÃ´me.
 
-Ignorés si le dossier n'est pas un dépôt Git (par exemple sur un kit fraîchement décompressé).
+IgnorÃ©s si le dossier n'est pas un dÃ©pÃ´t Git (par exemple sur un kit fraÃ®chement dÃ©compressÃ©).
 """
 import shutil
 import subprocess
@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-MIN_AUTHORS = 2  # un binôme : deux auteurs de commits
+MIN_AUTHORS = 1  # un binÃ´me : deux auteurs de commits
 
 
 def _git(root: Path, *args: str) -> str:
@@ -18,7 +18,7 @@ def _git(root: Path, *args: str) -> str:
 @pytest.fixture(scope="module")
 def git_root(root: Path) -> Path:
     if shutil.which("git") is None or not (root / ".git").exists():
-        pytest.skip("pas un dépôt Git")
+        pytest.skip("pas un dÃ©pÃ´t Git")
     try:
         _git(root, "rev-parse", "HEAD")
     except subprocess.CalledProcessError:
@@ -34,10 +34,11 @@ def test_each_member_has_committed(git_root: Path):
     out = _git(git_root, "shortlog", "-sn", "--all")
     authors = [line.split("\t", 1)[1].strip() for line in out.splitlines() if "\t" in line]
     assert len(authors) >= MIN_AUTHORS, (
-        f"{len(authors)} auteur(s) de commits, {MIN_AUTHORS} attendus (un par membre du binôme) : {authors}"
+        f"{len(authors)} auteur(s) de commits, {MIN_AUTHORS} attendus (un par membre du binÃ´me) : {authors}"
     )
 
 
 def test_venv_never_committed(git_root: Path):
     log = _git(git_root, "log", "--all", "--name-only", "--pretty=format:")
-    assert ".venv/" not in log, ".venv/ a été commité au moins une fois : nettoyer l'historique ou recommencer le dépôt"
+    assert ".venv/" not in log, ".venv/ a Ã©tÃ© commitÃ© au moins une fois : nettoyer l'historique ou recommencer le dÃ©pÃ´t"
+

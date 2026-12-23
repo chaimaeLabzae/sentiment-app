@@ -332,3 +332,146 @@ python -m pytest -q
 
 ---
 
+## TP2 : entraîner, évaluer et sauvegarder le modèle
+
+### C1 · Le kit installé (membre A)
+
+```powershell
+python C:\IA-DEV\tp2-semaine2\appliquer_tp2.py C:\IA-DEV\sentiment-app --simulation
+python C:\IA-DEV\tp2-semaine2\appliquer_tp2.py C:\IA-DEV\sentiment-app
+python -m pytest -q
+```
+
+**Attendu** : la simulation liste les fichiers du kit et l'ajout de `!models/metrics.json` au `.gitignore` ; pytest affiche `2 failed, 38 passed, 2 skipped`.
+
+**Obtenu** :
+
+```text
+À compléter
+```
+
+- [ ] Conforme
+
+**Commentaire** (que réclament les deux échecs ?) :
+
+> À compléter.
+
+![C1 : point de départ du TP2](captures/tp2-c1-pytest.png)
+
+### C2 · Le jeu de démonstration
+
+```powershell
+python src/make_demo.py
+```
+
+**Attendu** : `290 avis écrits`, 145 positifs et 145 négatifs.
+
+**Obtenu** :
+
+```text
+À compléter
+```
+
+- [ ] Conforme
+
+**Commentaire** (recopiez un avis mitigé et expliquez sa structure) :
+
+> À compléter.
+
+![C2 : jeu de démonstration](captures/tp2-c2-make-demo.png)
+
+### C3 · L'entraînement
+
+```powershell
+python src/train.py
+git status --short
+```
+
+**Attendu** : `Vocabulaire : 316 termes`, `F1 macro sur le jeu de test : 0.879 (seuil 0.85)` ; dans `git status`, `models/metrics.json` apparaît, ni `models/sentiment.joblib` ni `data/demo_reviews.csv`.
+
+**Obtenu** :
+
+```text
+À compléter
+```
+
+- [ ] Conforme
+
+**Commentaire** (pourquoi la mesure est-elle versionnée, et pas le modèle ?) :
+
+> À compléter.
+
+![C3 : entraînement](captures/tp2-c3-train.png)
+
+### C4 · L'évaluation
+
+```powershell
+python src/evaluate.py
+```
+
+**Attendu** : la matrice `27 2` sur la ligne `negative`, `5 24` sur la ligne `positive` ; 7 erreurs sur 58 avis.
+
+**Obtenu** (la matrice et les trois erreurs affichées) :
+
+```text
+À compléter
+```
+
+- [ ] Conforme
+
+**Commentaire** (pourquoi le modèle se trompe-t-il sur ces avis ?) :
+
+> À compléter.
+
+![C4 : matrice de confusion](captures/tp2-c4-evaluate.png)
+
+### C5 · Le vrai jeu de données, les tests, le push
+
+```powershell
+python src/train.py --allocine
+python -m pytest -q
+git add -A
+git commit -m "Semaine 2 : modele de sentiment, metriques et tests"
+git push
+```
+
+**Attendu** : `Source : allocine, 20000 avis`, `F1 macro sur le jeu de test : 0.920`, puis `42 passed` ; l'onglet Actions est vert.
+
+**Obtenu** :
+
+```text
+À compléter
+```
+
+- [ ] Conforme
+
+**Commentaire** (pourquoi le F1 est-il meilleur sur Allociné ?) :
+
+> À compléter.
+
+![C5 : Allociné et tests](captures/tp2-c5-allocine.png)
+
+### Membre B, après le TP2
+
+```powershell
+git pull
+python src/make_demo.py
+python src/train.py
+python -m pytest -q
+```
+
+**Attendu** : `42 passed`.
+
+**Obtenu** :
+
+```text
+À compléter
+```
+
+- [ ] Conforme
+
+![TP2 : poste du membre B](captures/tp2-membre-b.png)
+
+> Les résultats attendus de chaque contrôle, les sept erreurs du jeu de démonstration, un exemple de `docs/semaine2.md` et la fin du TP2 (push, CI, part du membre B) sont détaillés dans l'**annexe B**, à la fin de ce journal. Le script d'entraînement, `src/train.py`, est expliqué pas à pas dans l'**annexe C**.
+
+---

@@ -24,9 +24,30 @@ jobs:
       - name: mypy
         run: . .venv/bin/activate && mypy api
       - name: Tests et couverture
-        run: . .venv/bin/activate && pytest -q --cov=api --cov-report=term-missing --cov-fail-under=95
+        run: . .venv/bin/activate && pytest -q --ignore=tests/test_rag.py --cov=api.main --cov=api.model --cov=api.schemas --cov-report=term-missing --cov-fail-under=95
       - name: Roue installée hors du dépôt (TP6)
         run: |
           . .venv/bin/activate && python -m build --wheel
           python -m venv /tmp/roue && /tmp/roue/bin/pip install dist/*.whl
           cd /tmp && SENTIMENT_MODELE="$GITHUB_WORKSPACE/models/sentiment.joblib" /tmp/roue/bin/sentiment predict "Livraison rapide, produit conforme, très satisfait"
+  rag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Installer le RAG (CPU)
+        run: |
+          python -m venv .venv
+          . .venv/bin/activate
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install . -r requirements-rag.txt "pytest==8.3.*"
+      - name: Télécharger le modèle d'embedding
+        env:
+          HF_HUB_DISABLE_XET: "1"
+          HF_HUB_DISABLE_TELEMETRY: "1"
+        run: . .venv/bin/activate && python -c "from sentence_transformers import SentenceTransformer as S; S('ibm-granite/granite-embedding-107m-multilingual')"
+      - name: Tests RAG sans Ollama (LLM simulé)
+        env:
+          HF_HUB_OFFLINE: "1"
+        run: . .venv/bin/activate && python -m pytest -q tests/test_rag.py

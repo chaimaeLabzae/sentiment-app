@@ -2,6 +2,11 @@
 
 Le numéro de version suit les TP : 0.N.0 à la fin du TP N. Chaque version publiée porte une étiquette Git `v0.N.0`.
 
+## 0.7.0 (TP7) : RAG local
+
+- Recherche ChromaDB, réponse citée en JSON via Ollama, abstention et évaluation.
+- Routes opt-in /v1/rag et tests dédiés.
+
 ## 0.6.0 (TP6) : le paquet
 
 - Paquet installable avec pip, version unique 0.6.0, commandes sentiment predict, serve et ui.

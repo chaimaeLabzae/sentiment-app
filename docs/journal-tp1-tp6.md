@@ -475,3 +475,194 @@ python -m pytest -q
 > Les résultats attendus de chaque contrôle, les sept erreurs du jeu de démonstration, un exemple de `docs/semaine2.md` et la fin du TP2 (push, CI, part du membre B) sont détaillés dans l'**annexe B**, à la fin de ce journal. Le script d'entraînement, `src/train.py`, est expliqué pas à pas dans l'**annexe C**.
 
 ---
+
+## TP3 : exposer le modèle par une API
+
+### T14 · Le kit installé (membre A)
+
+```powershell
+python C:\IA-DEV\kit-tp3\appliquer_tp3.py C:\IA-DEV\sentiment-app --simulation
+python C:\IA-DEV\kit-tp3\appliquer_tp3.py C:\IA-DEV\sentiment-app
+pip install -r requirements.txt
+python src/train.py
+python -m pytest -q
+```
+
+**Attendu** : la simulation liste les fichiers copiés et les compléments de `pytest.ini` et de `ci.yml` ; pytest affiche `48 passed`.
+
+**Obtenu** :
+
+```text
+À compléter
+```
+
+- [ ] Conforme
+
+**Commentaire** (pourquoi réentraîner sur le jeu de démonstration avant les tests ?) :
+
+> À compléter.
+
+![T14 : 48 tests verts](captures/tp3-t14-pytest.png)
+
+### T15 · `/health`
+
+```powershell
+uvicorn api.main:app --reload
+```
+
+Puis, dans `http://localhost:8000/docs` : `GET /health`, « Try it out », « Execute ».
+
+**Attendu** : `200`, `"status": "OK"`, `"model": "tfidf-logreg (TP2, models/sentiment.joblib)"`.
+
+**Obtenu** :
+
+```text
+À compléter
+```
+
+- [ ] Conforme
+
+**Commentaire** :
+
+> À compléter.
+
+![T15 : health dans /docs](captures/tp3-t15-health.png)
+
+### T16 · Un avis positif
+
+`POST /predict` avec `{"text": "Livraison rapide, produit conforme, très satisfait"}`.
+
+**Attendu** : `200`, `"label": "POSITIVE"`, `"score": 0.777`.
+
+**Obtenu** :
+
+```text
+À compléter
+```
+
+- [ ] Conforme
+
+**Commentaire** :
+
+> À compléter.
+
+![T16 : avis positif](captures/tp3-t16-positif.png)
+
+Facultatif, la même requête en ligne de commande (API lancée dans un autre terminal) :
+
+```powershell
+python -c "import httpx; r = httpx.post('http://127.0.0.1:8000/predict', json={'text': 'Livraison rapide, produit conforme, très satisfait'}); print(r.status_code, r.json())"
+```
+
+### T17 · Un avis négatif
+
+`POST /predict` avec `{"text": "Produit cassé et service injoignable, à fuir"}`.
+
+**Attendu** : `200`, `"label": "NEGATIVE"`, `"score": 0.7465`.
+
+**Obtenu** :
+
+```text
+À compléter
+```
+
+- [ ] Conforme
+
+**Commentaire** :
+
+> À compléter.
+
+![T17 : avis négatif](captures/tp3-t17-negatif.png)
+
+### T18 · Les refus
+
+`POST /predict` avec `{"text": ""}`, puis `{}`, puis `{"text": 42}`.
+
+**Attendu** : `422` dans les trois cas.
+
+**Obtenu** (le code et le `detail` de chaque réponse) :
+
+```text
+À compléter
+```
+
+- [ ] Conforme
+
+**Commentaire** (que dit `detail`, et pourquoi 422 plutôt que 500 ?) :
+
+> À compléter.
+
+![T18 : un refus 422](captures/tp3-t18-refus.png)
+
+### T19 · La CI
+
+```powershell
+git add -A
+git commit -m "Semaine 3 : API FastAPI"
+git push
+```
+
+**Attendu** : dans l'onglet Actions, l'étape « Modèle de démonstration, pour les tests de l'API (TP3) » passe, puis l'étape « Tests » affiche `48 passed`.
+
+**Obtenu** :
+
+```text
+À compléter
+```
+
+- [ ] Conforme
+
+**Commentaire** (pourquoi la CI doit-elle entraîner le modèle ?) :
+
+> À compléter.
+
+![T19 : la CI du TP3](captures/tp3-t19-actions.png)
+
+### T20 · L'API sans modèle
+
+```powershell
+Rename-Item models/sentiment.joblib sentiment.bak
+uvicorn api.main:app
+Rename-Item models/sentiment.bak sentiment.joblib
+```
+
+**Attendu** : `FileNotFoundError: models/sentiment.joblib absent : lancez python src/train.py`, puis `Application startup failed`.
+
+**Obtenu** :
+
+```text
+À compléter
+```
+
+- [ ] Conforme
+
+**Commentaire** :
+
+> À compléter.
+
+![T20 : refus de démarrer](captures/tp3-t20-sans-modele.png)
+
+### Membre B, après le TP3
+
+```powershell
+git pull
+python src/make_demo.py
+python src/train.py
+python -m pytest -q
+```
+
+**Attendu** : `48 passed`.
+
+**Obtenu** :
+
+```text
+À compléter
+```
+
+- [ ] Conforme
+
+![TP3 : poste du membre B](captures/tp3-membre-b.png)
+
+> Les contrôles T15 à T20 sont expliqués en détail dans l'**annexe D**, à la fin de ce journal : ce qui se passe dans l'API à chaque essai, les réponses exactes attendues, et pourquoi. La structure de la page `/docs` et une liste de vingt essais à y faire sont dans l'**annexe E**.
+
+---

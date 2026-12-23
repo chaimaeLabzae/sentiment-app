@@ -1,14 +1,9 @@
 """Adaptateur du modèle TP2 : contrat de sortie et abstention."""
-import sys
-from pathlib import Path
 from typing import TypedDict
 
 from api.schemas import Label
-
-RACINE = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(RACINE / "src"))
-from predict import charger_modele  # noqa: E402
-from predict import predict as _predict  # noqa: E402
+from sentiment_app.predict import charger_modele
+from sentiment_app.predict import predict as _predict
 
 SEUIL_ABSTENTION = 0.60
 ETIQUETTES: dict[str, Label] = {"positive": "POSITIVE", "negative": "NEGATIVE"}

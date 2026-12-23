@@ -684,3 +684,11 @@ Les mesures détaillées sont dans [semaine4.md](semaine4.md). Travail individue
 - T33 : lot de 6 avis : 3 positifs, 2 négatifs, 1 à vérifier. Téléchargement à confirmer sous Windows.
 - T34 : CI à confirmer après push.
 Voir [semaine5.md](semaine5.md) pour les observations détaillées.
+
+## TP6 : paquet installable
+
+- T35–T37 : déplacement de predict, imports directs, tests et qualité vérifiés.
+- T38 : version 0.6.0 et prédictions en ligne de commande vérifiées.
+- T39–T40 : roue construite et testée hors du dépôt dans la copie de préparation.
+- T41 : résultats Windows, étiquette v0.6.0 et CI à confirmer après commit.
+Voir [semaine6.md](semaine6.md).

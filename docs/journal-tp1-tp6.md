@@ -666,3 +666,13 @@ python -m pytest -q
 > Les contrôles T15 à T20 sont expliqués en détail dans l'**annexe D**, à la fin de ce journal : ce qui se passe dans l'API à chaque essai, les réponses exactes attendues, et pourquoi. La structure de la page `/docs` et une liste de vingt essais à y faire sont dans l'**annexe E**.
 
 ---
+
+## TP4 : tests approfondis et qualité
+
+- T21 : couverture initiale 91 %, mesurée dans la copie de préparation.
+- T22–T23 : limites du contrat et propriétés Hypothesis (422 standard).
+- T24–T25 : abstention à 0,60, jeu d'or de 20 avis ; une erreur connue conservée.
+- T26 : pannes du modèle et couverture finale 100 % dans la copie de préparation.
+- T27 : ruff et mypy sans erreur dans la copie de préparation ; CI à confirmer après push.
+
+Les mesures détaillées sont dans [semaine4.md](semaine4.md). Travail individuel ; résultats Windows et GitHub à vérifier.

@@ -676,3 +676,11 @@ python -m pytest -q
 - T27 : ruff et mypy sans erreur dans la copie de préparation ; CI à confirmer après push.
 
 Les mesures détaillées sont dans [semaine4.md](semaine4.md). Travail individuel ; résultats Windows et GitHub à vérifier.
+
+## TP5 : interface Streamlit
+
+- T28 : 12 tests supplémentaires réussis dans la copie de préparation.
+- T29 à T32 : santé, verdicts, abstention et erreurs vérifiés par AppTest et le client.
+- T33 : lot de 6 avis : 3 positifs, 2 négatifs, 1 à vérifier. Téléchargement à confirmer sous Windows.
+- T34 : CI à confirmer après push.
+Voir [semaine5.md](semaine5.md) pour les observations détaillées.
